@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { css } from "../../styled-system/css";
-import { ThemeToggle } from "../components/theme-toggle";
+import { ThemeToggle } from "../components/ThemeToggle";
 
 export default function Page1() {
   return (
