@@ -5,6 +5,12 @@ export const semanticColors = {
       _dark: "{colors.gray.950}",
     },
   },
+  backgroundAccent: {
+    value: {
+      base: "{colors.gray.100}",
+      _dark: "{colors.gray.900}",
+    },
+  },
   border: {
     value: {
       base: "{colors.gray.200}",
