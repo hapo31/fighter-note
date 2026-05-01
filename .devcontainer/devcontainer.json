@@ -1,0 +1,57 @@
+{
+	"name": "fighter-note",
+	"build": {
+		"dockerfile": "Dockerfile"
+	},
+	"postCreateCommand": ".devcontainer/setup.sh",
+	"mounts": [
+		"source=${localEnv:HOME}/.gitconfig,target=/vscode/.gitconfig,type=bind,consistency=cached"
+	],
+	"init": true,
+	"features": {
+		"ghcr.io/devcontainers/features/desktop-lite:1": {
+			"version": "latest",
+			"noVncVersion": "1.2.0",
+			"password": "vscode",
+			"webPort": "6080",
+			"vncPort": "5901"
+		},
+		"ghcr.io/devcontainers/features/node:2.0.0": {
+			"version": "lts",
+			"pnpmVersion": "11.0.3"
+		},
+		"ghcr.io/devcontainers/features/rust:1": {
+			"version": "latest",
+			"profile": "minimal"
+		}
+	},
+	"forwardPorts": [6080],
+	"portsAttributes": {
+		"6080": {
+			"label": "desktop-lite Web Port",
+			"onAutoForward": "silent"
+		},
+		"5901": {
+			"label": "desktop-lite VNC Port",
+			"onAutoForward": "silent"
+		}
+	},
+	"customizations": {
+		"vscode": {
+			"extensions": ["usernamehw.errorlens", "biomejs.biome"],
+			"settings": {
+				"editor.defaultFormatter": "biomejs.biome",
+				"editor.formatOnSave": true,
+				"editor.codeActionsOnSave": {
+					"source.organizeImports": "explicit"
+				},
+				"files.exclude": {
+					"**/node_modules": true
+				},
+				"search.exclude": {
+					"**/node_modules": true
+				}
+			}
+		}
+	}
+}
