@@ -32,7 +32,18 @@ export default function Sidebar() {
       })}
     >
       <ul
-        className={css({ display: "flex", flexDirection: "column", gap: "4" })}
+        className={css({
+          display: "flex",
+          flexDirection: "column",
+          gap: "4",
+          height: "100%",
+          _mobile: {
+            flexDirection: "row",
+            height: "100%",
+            alignItems: "center",
+            justifyContent: "center",
+          },
+        })}
       >
         {menuItems.map((item) => (
           <li key={item.path}>
