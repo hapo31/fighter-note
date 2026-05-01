@@ -1,27 +1,93 @@
 import { Link } from "react-router";
+import { css } from "../../styled-system/css";
+import { ThemeToggle } from "../components/theme-toggle";
 import logoDark from "./logo-dark.svg";
 import logoLight from "./logo-light.svg";
 
 export function Welcome() {
   return (
-    <main className="flex items-center justify-center pt-16 pb-4">
-      <div className="flex-1 flex flex-col items-center gap-16 min-h-0">
-        <header className="flex flex-col items-center gap-9">
-          <div className="w-[500px] max-w-[100vw] p-4">
+    <main
+      className={css({
+        alignItems: "center",
+        display: "grid",
+        justifyItems: "center",
+        minH: "viewport",
+        px: "4",
+        py: "10",
+      })}
+    >
+      <div
+        className={css({
+          alignItems: "center",
+          display: "flex",
+          flexDirection: "column",
+          gap: "12",
+          maxW: "xl",
+          w: "full",
+        })}
+      >
+        <header
+          className={css({
+            alignItems: "center",
+            display: "flex",
+            flexDirection: "column",
+            gap: "6",
+          })}
+        >
+          <div
+            className={css({
+              maxW: "full",
+              p: "4",
+              w: "logo",
+            })}
+          >
             <img
               src={logoLight}
               alt="React Router"
-              className="block w-full dark:hidden"
+              className={css({
+                display: "block",
+                w: "full",
+                _dark: {
+                  display: "none",
+                },
+              })}
             />
             <img
               src={logoDark}
               alt="React Router"
-              className="hidden w-full dark:block"
+              className={css({
+                display: "none",
+                w: "full",
+                _dark: {
+                  display: "block",
+                },
+              })}
             />
           </div>
         </header>
-        <div className="max-w-[300px] w-full space-y-6 px-4">
-          <Link to="/page1">Page1</Link>
+        <div
+          className={css({
+            alignItems: "center",
+            display: "flex",
+            gap: "4",
+            justifyContent: "center",
+            maxW: "sm",
+            px: "4",
+            w: "full",
+          })}
+        >
+          <Link
+            to="/page1"
+            className={css({
+              color: "primary",
+              fontWeight: "medium",
+              textDecoration: "underline",
+              textUnderlineOffset: "2",
+            })}
+          >
+            Page1
+          </Link>
+          <ThemeToggle />
         </div>
       </div>
     </main>

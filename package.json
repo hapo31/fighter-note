@@ -4,6 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "prepare": "panda codegen && panda cssgen",
     "dev": "tauri dev",
     "dev:react-router": "react-router dev",
     "build": "react-router build",
