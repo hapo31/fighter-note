@@ -4,7 +4,6 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "prepare": "panda codegen",
     "dev": "tauri dev",
     "dev:react-router": "react-router dev",
     "build": "react-router build",
@@ -12,7 +11,8 @@
     "format": "biome format --fix",
     "format:check": "biome format",
     "preview": "vite preview",
-    "typecheck": "react-router typegen && tsc"
+    "typecheck": "react-router typegen && tsc",
+    "shadcn": "shadcn"
   },
   "dependencies": {
     "@ark-ui/react": "^5.36.2",
@@ -26,9 +26,9 @@
     "@babel/core": "^7.29.0",
     "@biomejs/biome": "^2.4.13",
     "@eslint/js": "^10.0.1",
-    "@pandacss/dev": "^1.10.0",
     "@react-router/dev": "7.14.0",
     "@rolldown/plugin-babel": "^0.2.3",
+    "@tailwindcss/vite": "^4.2.4",
     "@tauri-apps/cli": "^2.10.1",
     "@types/babel__core": "^7.20.5",
     "@types/node": "^24.12.2",
@@ -40,8 +40,15 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.5.0",
+    "shadcn": "^4.6.0",
+    "tailwindcss": "^4.2.4",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.58.2",
     "vite": "^8.0.10"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "msw@2.14.2"
+    ]
   }
 }
