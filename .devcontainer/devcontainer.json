@@ -38,7 +38,11 @@
   },
   "customizations": {
     "vscode": {
-      "extensions": ["usernamehw.errorlens", "biomejs.biome"],
+      "extensions": [
+        "usernamehw.errorlens",
+        "biomejs.biome",
+        "bradlc.vscode-tailwindcss"
+      ],
       "settings": {
         "editor.defaultFormatter": "biomejs.biome",
         "editor.formatOnSave": true,
