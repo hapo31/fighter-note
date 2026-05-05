@@ -4,7 +4,7 @@
 
 - react-router-dom - ルーティング
 - tanstack/query   - キャッシュ戦略
-- PandaCSS - スタイリング
+- Tailwind CSS - スタイリング
 - ark-ui - UI ライブラリ
 - tauri - ネイティブアプリフレームワーク
 
@@ -14,7 +14,6 @@ app/ - React アプリケーションのソースを置くディレクトリ
  L layouts/ - アプリ共通レイアウトコンポーネント
  L components/ - ページに依らないコンポーネント置き場
 src/ - コア実装や定数などのソースを置くディレクトリ
- L styles/ - Pands CSS によるスタイル定義を置く
  L stores/ - 永続レイヤーとのやり取りを行う処理を置く
 ```
 

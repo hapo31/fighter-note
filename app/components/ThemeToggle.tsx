@@ -1,5 +1,4 @@
 import { useSyncExternalStore } from "react";
-import { css } from "../../styled-system/css";
 
 type ColorMode = "light" | "dark";
 
@@ -65,31 +64,7 @@ export function ThemeToggle() {
       onClick={() => {
         updateColorMode(nextMode);
       }}
-      className={css({
-        alignItems: "center",
-        bg: "surface",
-        borderColor: "border",
-        borderRadius: "md",
-        borderWidth: "1",
-        color: "text",
-        cursor: "pointer",
-        display: "inline-flex",
-        fontSize: "sm",
-        fontWeight: "medium",
-        gap: "2",
-        h: "10",
-        px: "3",
-        transition: "colors",
-        _hover: {
-          bg: "surfaceHover",
-        },
-        _focusVisible: {
-          outlineStyle: "solid",
-          outlineWidth: "2",
-          outlineColor: "primary",
-          outlineOffset: "2",
-        },
-      })}
+      className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-md border border-border bg-card px-3 font-medium text-foreground text-sm transition-colors hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
     >
       {colorMode === "light" ? "Light" : "Dark"}
     </button>

@@ -1,49 +1,16 @@
 import { Link } from "react-router";
-import { css } from "../../styled-system/css";
 import { ThemeToggle } from "../components/ThemeToggle";
 
 export default function Page1() {
   return (
-    <main
-      className={css({
-        display: "grid",
-        gap: "4",
-        minH: "viewport",
-        placeItems: "center",
-        p: "6",
-      })}
-    >
-      <div
-        className={css({
-          bg: "surface",
-          borderColor: "border",
-          borderRadius: "md",
-          borderWidth: "1",
-          display: "grid",
-          gap: "4",
-          maxW: "sm",
-          p: "6",
-          w: "full",
-        })}
-      >
+    <main className="grid min-h-dvh place-items-center p-6">
+      <div className="grid w-full max-w-sm gap-4 rounded-md border border-border bg-card p-6">
         <h1>Page 1</h1>
         <p>This is page 1.</p>
-        <div
-          className={css({
-            alignItems: "center",
-            display: "flex",
-            gap: "4",
-            justifyContent: "space-between",
-          })}
-        >
+        <div className="flex items-center justify-between gap-4">
           <Link
             to="/"
-            className={css({
-              color: "primary",
-              fontWeight: "medium",
-              textDecoration: "underline",
-              textUnderlineOffset: "2",
-            })}
+            className="font-medium text-primary underline underline-offset-2"
           >
             Home
           </Link>

@@ -8,7 +8,6 @@ import {
   ScrollRestoration,
 } from "react-router";
 import type { Route } from "./+types/root";
-import { css } from "../styled-system/css";
 
 import "./index.css";
 
@@ -22,13 +21,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <Meta />
         <Links />
       </head>
-      <body
-        className={css({
-          bg: "background",
-          color: "text",
-          minH: "viewport",
-        })}
-      >
+      <body className="min-h-dvh bg-background text-foreground">
         {children}
         <ScrollRestoration />
         <Scripts />
@@ -58,13 +51,7 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   }
 
   return (
-    <main
-      className={css({
-        display: "grid",
-        gap: "3",
-        p: "6",
-      })}
-    >
+    <main className="grid gap-3 p-6">
       <h1>{message}</h1>
       <p>{details}</p>
       {stack && (

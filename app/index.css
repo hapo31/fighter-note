@@ -1,3 +1,76 @@
-@layer reset, base, tokens, recipes, utilities;
+@import "tailwindcss";
+@import "shadcn/tailwind.css";
 
-@import "../styled-system/styles.css";
+@custom-variant dark (&:is([data-color-mode="dark"] *));
+@custom-variant mobile (@media (max-width: 767px) and (orientation: portrait));
+
+:root {
+  --background: #f9fafb;
+  --background-accent: #f3f4f6;
+  --border: #e5e7eb;
+  --muted: #6b7280;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --surface: #ffffff;
+  --surface-hover: #eff6ff;
+  --foreground: #111827;
+  --destructive: #dc2626;
+  --radius: 0.375rem;
+}
+
+[data-color-mode="dark"] {
+  --background: #030712;
+  --background-accent: #111827;
+  --border: #374151;
+  --muted: #e5e7eb;
+  --primary: #3b82f6;
+  --primary-foreground: #030712;
+  --surface: #111827;
+  --surface-hover: #1f2937;
+  --foreground: #f9fafb;
+  --destructive: #f87171;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--background-accent);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--background-accent);
+  --color-muted-foreground: var(--muted);
+  --color-accent: var(--surface-hover);
+  --color-accent-foreground: var(--foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--primary);
+  --radius-sm: calc(var(--radius) * 0.75);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) * 1.25);
+  --radius-xl: calc(var(--radius) * 1.5);
+}
+
+@layer base {
+  html,
+  body {
+    min-height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  html[data-color-mode="dark"] {
+    color-scheme: dark;
+  }
+
+  html[data-color-mode="light"] {
+    color-scheme: light;
+  }
+}

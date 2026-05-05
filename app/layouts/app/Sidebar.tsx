@@ -1,5 +1,4 @@
 import type { Register } from "react-router";
-import { css } from "../../../styled-system/css";
 
 export default function Sidebar() {
   const menuItems: MenuItem[] = [
@@ -9,58 +8,16 @@ export default function Sidebar() {
   ];
 
   return (
-    <aside
-      className={css({
-        bg: "backgroundAccent",
-        w: "sidebarRail",
-        p: "4",
-        borderRight: "1px solid",
-        borderColor: "border",
-        display: "flex",
-        flexDirection: "column",
-        gap: "4",
-        _mobile: {
-          w: "full",
-          position: "fixed",
-          bottom: "0",
-          left: "0",
-          right: "0",
-          height: "sidebarBottom",
-          borderTop: "1px solid",
-          borderColor: "border",
-        },
-      })}
-    >
-      <ul
-        className={css({
-          display: "flex",
-          flexDirection: "column",
-          gap: "4",
-          height: "100%",
-          _mobile: {
-            flexDirection: "row",
-            height: "100%",
-            alignItems: "center",
-            justifyContent: "center",
-          },
-        })}
-      >
+    <aside className="flex w-14 flex-col gap-4 border-border border-r bg-secondary p-4 mobile:fixed mobile:right-0 mobile:bottom-0 mobile:left-0 mobile:h-16 mobile:w-full mobile:border-r-0 mobile:border-t">
+      <ul className="flex h-full flex-col gap-4 mobile:flex-row mobile:items-center mobile:justify-center">
         {menuItems.map((item) => (
-          <li key={item.path}>
+          <li
+            key={item.path}
+            className={item.align === "bottom" ? "mt-auto mobile:mt-0" : ""}
+          >
             <a
               href={item.path}
-              className={css({
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                marginTop: item.align === "bottom" ? "auto" : undefined,
-                gap: "2",
-                color: "text",
-                fontWeight: "medium",
-                _hover: {
-                  color: "primary",
-                },
-              })}
+              className="flex flex-col items-center gap-2 font-medium text-foreground hover:text-primary"
             >
               <span>{item.icon}</span>
               <span>{item.label}</span>
