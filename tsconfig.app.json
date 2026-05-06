@@ -16,7 +16,9 @@
     "noEmit": true,
     "jsx": "react-jsx",
     "paths": {
-      "@/*": ["./app/*"]
+      "@shadcn/*": ["./@shadcn/*"],
+      "@app/*": ["./app/*"],
+      "@src/*": ["./src/*"]
     },
 
     /* Linting */
@@ -25,5 +27,5 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src", "*.config.ts", ".react-router/types/**/*"]
+  "include": ["app", "src", "*.config.ts", ".react-router/types/**/*"]
 }
