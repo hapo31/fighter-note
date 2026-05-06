@@ -14,6 +14,7 @@ export default defineConfig([
       tseslint.configs.recommended,
       reactHooks.configs.flat.recommended,
       reactRefresh.configs.vite,
+      "@shadcn/**/*.tsx?"
     ],
     languageOptions: {
       globals: globals.browser,
